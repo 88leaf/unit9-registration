@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIT 9 - Level Up Your Value</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .gradient-blue { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+        
+        .mentor-grid::-webkit-scrollbar { width: 6px; }
+        .mentor-grid::-webkit-scrollbar-track { background: #f1f5f9; }
+        .mentor-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .mentor-grid::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        [x-cloak] { display: none !important; }
+    </style>
+
+    <!-- LOGIKA APLIKASI -->
+    <script>
+        function unit9Form() {
+            return {
+                step: 1,
+                activeMentor: null, 
+                errorMessage: '',
+                isLoading: false,
+                formData: {
+                    nama: '', sekolah: '', kelas: '', whatsapp: '', sosmed: '',
+                    readiness: 3, aksi: '', 
+                    // DATA BARU
+                    problem_solving: '', 
+                    why_you: '',
+                    mentor: ''
+                },
+                mentors: [], 
+
+                async init() {
+                    try {
+                        const res = await fetch('/api/mentors');
+                        this.mentors = await res.json();
+                    } catch (e) {
+                        console.error("Gagal mengambil data mentor:", e);
+                        this.errorMessage = "Gagal memuat data mentor.";
+                    }
+                },
+
+                validateAndNext() {
+                    this.errorMessage = '';
+                    
+                    if (this.step === 1) {
+                        if (!this.formData.nama || !this.formData.whatsapp) {
+                            this.errorMessage = "⚠️ Eits, Nama dan WhatsApp wajib diisi dulu ya!";
+                            return;
+                        }
+                    }
+                    if (this.step === 2) {
+                         if (!this.formData.aksi.trim()) {
+                            this.errorMessage = "⚠️ Tulis aksi konkretmu di kolom tantangan.";
+                            return;
+                        }
+                        // Validasi Pertanyaan Baru 1
+                        if (!this.formData.problem_solving.trim()) {
+                            this.errorMessage = "⚠️ Ceritakan dong masalah ribet yang pernah kamu selesaikan!";
+                            return;
+                        }
+                        // Validasi Pertanyaan Baru 2
+                        if (!this.formData.why_you.trim()) {
+                            this.errorMessage = "⚠️ Jelaskan kenapa harus KAMU yang masuk tim ini!";
+                            return;
+                        }
+                    }
+                    if (this.step === 3 && !this.formData.mentor) {
+                        this.errorMessage = "⚠️ Kamu harus memilih 1 Mentor Elit dulu.";
+                        return;
+                    }
+                    this.step++;
+                },
+
+                async submitForm() {
+                    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                    let allChecked = true;
+                    checkboxes.forEach(cb => { if(!cb.checked) allChecked = false; });
+
+                    if(!allChecked) {
+                        this.errorMessage = "⚠️ Kamu harus menyetujui semua komitmen di atas.";
+                        return;
+                    }
+
+                    this.errorMessage = '';
+                    this.isLoading = true;
+
+                    try {
+                        const res = await fetch('/api/register', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(this.formData)
+                        });
+                        
+                        const result = await res.json();
+                        if (result.success) {
+                            this.step = 5;
+                        } else {
+                            this.errorMessage = "Gagal mengirim data. Coba lagi.";
+                        }
+                    } catch (error) {
+                        this.errorMessage = "Terjadi kesalahan koneksi ke server.";
+                        console.error(error);
+                    } finally {
+                        this.isLoading = false;
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-blue-200">
+
+    <!-- NAVIGATION -->
+    <nav class="p-6 max-w-6xl mx-auto flex justify-between items-center relative z-10">
+        <div class="font-extrabold text-2xl text-blue-700 tracking-tighter flex items-center gap-2">
+            <span class="w-8 h-8 bg-blue-600 text-white rounded-lg flex items-center justify-center text-sm">U9</span>
+            UNIT 9.
+        </div>
+        <div class="text-xs font-bold bg-white border border-blue-100 text-blue-700 px-4 py-2 rounded-full shadow-sm">BATCH 01 REGISTRATION</div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="py-16 px-6 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-100/50 rounded-full blur-3xl -z-10"></div>
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900 leading-[1.1]">
+            Berhenti Jadi Penonton,<br><span class="text-blue-600 relative">Jadilah High Value Youth.</span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-slate-600 text-lg mb-10 leading-relaxed">
+            Zona Bening mencari 9 Pemuda terpilih. Keluar dari <strong>NPC Era</strong> sekarang juga.
+        </p>
+    </section>
+
+    <!-- MAIN FORM CONTAINER -->
+    <section id="form-pendaftaran" x-data="unit9Form()" x-init="init()" class="max-w-5xl mx-auto px-4 pb-24 relative">
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden relative z-0">
+            <div class="h-1.5 bg-slate-100 w-full">
+                <div class="h-full gradient-blue transition-all duration-500 ease-out" :style="`width: ${(step/5)*100}%`"></div>
+            </div>
+
+            <form @submit.prevent="submitForm" class="p-6 md:p-10 min-h-[500px] flex flex-col">
+                <!-- ERROR MESSAGE -->
+                <div x-show="errorMessage" x-transition 
+                     class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-r-xl flex items-center gap-3 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="font-medium text-sm" x-text="errorMessage"></span>
+                </div>
+
+                <!-- STEP 1 -->
+                <div x-show="step === 1" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0">
+                    <div class="mb-8">
+                        <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Langkah 1/4</span>
+                        <h2 class="text-3xl font-extrabold text-slate-800 mt-2">Identitas Diri</h2>
+                    </div>
+                    <div class="grid gap-5">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap</label>
+                            <input type="text" x-model="formData.nama" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition font-medium" placeholder="Nama sesuai KTP/Kartu Pelajar">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Sekolah</label>
+                                <input type="text" x-model="formData.sekolah" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="Nama Sekolah">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-2">Kelas</label>
+                                <input type="text" x-model="formData.kelas" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="X / XI / XII">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">WhatsApp</label>
+                            <input type="tel" x-model="formData.whatsapp" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="08...">
+                        </div>
+                         <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Instagram / TikTok</label>
+                            <input type="text" x-model="formData.sosmed" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="@username">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div x-show="step === 2" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" style="display: none;">
+                     <div class="mb-8">
+                        <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Langkah 2/4</span>
+                        <h2 class="text-3xl font-extrabold text-slate-800 mt-2">Beast Mode Screening</h2>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                            <label class="block text-sm font-bold text-slate-800 mb-4">Level Mentalitas (0 = Baperan, 5 = Siap Gas)</label>
+                            <input type="range" min="0" max="5" x-model="formData.readiness" class="w-full h-2 bg-slate-300 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                            <div class="flex justify-between mt-3 text-xs font-bold text-slate-500">
+                                <span>Noob</span>
+                                <span>Siap Belajar</span>
+                                <span>BEAST MODE</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">Tantangan: Aksi "Mbois" apa yang bakal kamu lakukan buat ngurangin sampah di Batu?</label>
+                            <textarea x-model="formData.aksi" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl h-32 focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="Jangan teori doang, tulis aksi konkretmu di sini..."></textarea>
+                        </div>
+
+                        <!-- PERTANYAAN BARU 1 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">Ceritakan satu masalah yang <span class="text-red-600">ribet</span> yang pernah kamu selesaikan?</label>
+                            <textarea x-model="formData.problem_solving" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl h-32 focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="Bisa masalah di sekolah, organisasi, atau pribadi. Bagaimana kamu menyelesaikannya?"></textarea>
+                        </div>
+
+                        <!-- PERTANYAAN BARU 2 -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-3">Kenapa dari sekian banyak pelajar di Batu, harus <span class="text-blue-600">Kamu</span> yang masuk Tim Unit 9?</label>
+                            <textarea x-model="formData.why_you" class="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl h-32 focus:ring-2 focus:ring-blue-500 focus:outline-none transition" placeholder="Jelaskan keunikan dirimu dan alasan kenapa kami harus memilihmu."></textarea>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div x-show="step === 3" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" style="display: none;">
+                    <div class="mb-6 text-center md:text-left">
+                        <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Langkah 3/4</span>
+                        <h2 class="text-3xl font-extrabold text-slate-800 mt-2">Pilih Mentor Elitmu</h2>
+                    </div>
+                    
+                    <div x-show="mentors.length === 0" class="text-center py-10 text-slate-400">Memuat data mentor...</div>
+
+                    <div class="mentor-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 overflow-y-auto max-h-[500px] p-2">
+                        <template x-for="mentor in mentors">
+                            <div @click="activeMentor = mentor" 
+                                 class="relative group cursor-pointer h-full bg-white border-2 rounded-2xl p-6 flex flex-col items-center text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
+                                 :class="formData.mentor === mentor.name ? 'border-blue-600 bg-blue-50 ring-4 ring-blue-100/50' : 'border-slate-100 hover:border-blue-300'">
+                                <div class="w-24 h-24 mb-4 rounded-full p-1 bg-gradient-to-tr from-blue-500 to-cyan-400 shadow-md">
+                                    <img :src="mentor.image" class="w-full h-full rounded-full object-cover bg-white border-2 border-white" alt="Foto Mentor">
+                                </div>
+                                <h3 class="font-bold text-slate-800 text-lg leading-tight" x-text="mentor.name"></h3>
+                                <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded-md mt-2 mb-2 inline-block" x-text="mentor.role"></span>
+                                <span class="text-xs text-blue-500 mt-2 font-semibold underline decoration-blue-200">Lihat Profil Lengkap</span>
+                                <div x-show="formData.mentor === mentor.name" class="absolute top-4 right-4 w-6 h-6 bg-blue-600 rounded-full text-white flex items-center justify-center shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div x-show="step === 4" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-x-4" x-transition:enter-end="opacity-100 translate-x-0" style="display: none;">
+                     <div class="mb-8">
+                        <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Langkah Terakhir</span>
+                        <h2 class="text-3xl font-extrabold text-slate-800 mt-2">Komitmen Final</h2>
+                    </div>
+                    <div class="bg-slate-50 p-6 md:p-8 rounded-3xl border border-slate-200">
+                        <p class="font-bold text-slate-700 mb-6 text-lg">Dengan ini saya menyatakan:</p>
+                        <div class="space-y-4">
+                            <label class="flex items-start p-4 bg-white rounded-xl cursor-pointer border border-slate-200 hover:border-blue-400 transition">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-blue-600 rounded" required>
+                                <span class="ml-4 text-sm text-slate-700 font-medium leading-relaxed">Saya sadar ini program intensif. Saya bukan turis, saya siap berkontribusi.</span>
+                            </label>
+                            <label class="flex items-start p-4 bg-white rounded-xl cursor-pointer border border-slate-200 hover:border-blue-400 transition">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-blue-600 rounded" required>
+                                <span class="ml-4 text-sm text-slate-700 font-medium leading-relaxed">Saya siap menjadi <strong class="text-blue-600">High Value Youth</strong>.</span>
+                            </label>
+                            <label class="flex items-start p-4 bg-white rounded-xl cursor-pointer border border-slate-200 hover:border-blue-400 transition">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-blue-600 rounded" required>
+                                <span class="ml-4 text-sm text-slate-700 font-medium leading-relaxed">Saya siap mematuhi aturan main Unit 9.</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div x-show="step === 5" class="flex flex-col items-center justify-center h-full text-center py-12" style="display: none;">
+                    <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-green-100 animate-bounce">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    </div>
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Data Diterima!</h2>
+                    <p class="text-slate-600 max-w-lg mx-auto leading-relaxed mb-8">
+                        Langkah pertamamu keluar dari NPC Era sudah tercatat.
+                    </p>
+                    <a href="https://instagram.com/zonabening" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition transform hover:-translate-y-1">
+                        Pantau Instagram
+                    </a>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="mt-auto pt-8 flex justify-between items-center border-t border-slate-100" x-show="step < 5">
+                    <button type="button" @click="step--" x-show="step > 1" class="px-6 py-3 rounded-xl text-slate-500 font-bold hover:bg-slate-100 transition">← Kembali</button>
+                    <div x-show="step === 1" class="hidden md:block"></div>
+                    
+                    <button type="button" @click="validateAndNext()" x-show="step < 4" class="gradient-blue text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-1 transition-all ml-auto">Lanjut →</button>
+                    
+                    <button type="submit" x-show="step === 4" :disabled="isLoading" class="bg-slate-900 text-white px-10 py-4 rounded-xl font-bold shadow-xl shadow-slate-900/20 hover:bg-black hover:-translate-y-1 transition-all ml-auto w-full md:w-auto disabled:opacity-70">
+                        <span x-show="!isLoading">KIRIM DATA SAYA 🚀</span>
+                        <span x-show="isLoading">MENGIRIM...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- MODAL DETAIL MENTOR -->
+        <div x-show="activeMentor" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-90" class="fixed inset-0 z-50 flex items-center justify-center p-4" x-cloak>
+            <div class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm" @click="activeMentor = null"></div>
+            <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden z-10 flex flex-col max-h-[90vh]">
+                <div class="h-32 bg-gradient-to-r from-blue-600 to-cyan-500 relative shrink-0">
+                     <button @click="activeMentor = null" class="absolute top-4 right-4 bg-black/20 hover:bg-black/40 text-white rounded-full p-2 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                    </button>
+                </div>
+                <div class="px-6 pb-6 -mt-12 text-center overflow-y-auto">
+                    <div class="w-24 h-24 mx-auto rounded-full p-1 bg-white shadow-xl mb-4 relative z-10">
+                        <img :src="activeMentor?.image" class="w-full h-full rounded-full object-cover">
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-800" x-text="activeMentor?.name"></h3>
+                    <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full mt-2 mb-6" x-text="activeMentor?.role"></span>
+                    <div class="text-left bg-slate-50 p-5 rounded-2xl border border-slate-100 mb-6">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Mengapa Memilih Mentor Ini?</h4>
+                        <p class="text-slate-600 text-sm leading-relaxed" x-text="activeMentor?.desc"></p>
+                    </div>
+                    <button @click="formData.mentor = activeMentor.name; activeMentor = null" class="w-full gradient-blue text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                        <span>Pilih Mentor Ini</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="text-center py-10 text-slate-400 text-sm">&copy; 2024 Zona Bening - Unit 9 Initiative.</footer>
+</body>
+</html>

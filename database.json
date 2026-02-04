@@ -1,0 +1,135 @@
+{
+  "mentors": [
+    {
+      "id": 1,
+      "name": "Kak Rere Bening",
+      "role": "The Global Visionary",
+      "desc": "Founder ZonaBening dengan jaringan internasional waste management. Ahli dalam membangun sistem yang berkelanjutan dan skala global.",
+      "image": "https://ui-avatars.com/api/?name=Rere+Bening&background=random"
+    },
+    {
+      "id": 2,
+      "name": "Kak Ismi Wahid",
+      "role": "Sustainable Entrepreneur",
+      "desc": "Owner Retrorika Cafe. Belajar membangun bisnis Zero Waste yang profitable namun tetap ramah lingkungan.",
+      "image": "https://ui-avatars.com/api/?name=Ismi+Wahid&background=random"
+    },
+    {
+      "id": 3,
+      "name": "Kak Rahmania",
+      "role": "Mindset Architect",
+      "desc": "Mental Health Enthusiast yang memiliki ketertarikan kuat di bidang psikologi pendidikan dan perkembangan. Siap membongkar mental block kamu dan membantu transisi dari mental penonton menjadi mental eksekutor.",
+      "image": "https://ui-avatars.com/api/?name=Rahmania&background=random"
+    },
+    {
+      "id": 4,
+      "name": "Kak Ifan Desprantika",
+      "role": "Creative Tech",
+      "desc": "Owner 88Leafhouse. Menggabungkan teknologi pertanian modern, arsitektur, dan desain kreatif.",
+      "image": "https://i.ibb.co.com/7hmtgk5/ifan.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Kak Alan Hafiludin",
+      "role": "Growth Hacker",
+      "desc": "GM Narasumber.id. Ahli strategi bisnis, pengembangan organisasi, dan percepatan karir anak muda.",
+      "image": "https://i.ibb.co.com/JwD0jV0B/Alan.png"
+    },
+    {
+      "id": 6,
+      "name": "Kak Nadya Rahma",
+      "role": "Execution Master",
+      "desc": "Event Specialist. Memiliki pengalaman luas dalam mengeksekusi ide mentah menjadi event nyata yang berdampak besar.",
+      "image": "https://i.ibb.co.com/7tQKjTNy/nadia.png"
+    },
+    {
+      "id": 7,
+      "name": "Kak Anisa Sativa",
+      "role": "Eco Scientist",
+      "desc": "Biologic Expert. Mengupas tuntas sains di balik isu lingkungan dari kacamata ilmiah yang mudah dipahami.",
+      "image": "https://ui-avatars.com/api/?name=Anisa+Sativa&background=random"
+    },
+    {
+      "id": 8,
+      "name": "Kak Anabela Sinta",
+      "role": "Policy Guardian",
+      "desc": "Spesialis kebijakan lingkungan dan advokasi. Belajar bagaimana regulasi bisa mengubah kebiasaan masyarakat.",
+      "image": "https://ui-avatars.com/api/?name=Anabela+Sinta&background=random"
+    },
+    {
+      "id": 9,
+      "name": "Kak Taufan H.",
+      "role": "Arts and Culture Observer",
+      "desc": "Pegiat multi-sektor yang ahli dalam manajemen event, seni budaya, dan pariwisata. Fokus mengajarkan ketangguhan eksekusi lapangan dan kepedulian lingkungan.",
+      "image": "https://i.ibb.co.com/XxY8Frvs/topan.png"
+    }
+  ],
+  "registrants": [
+    {
+      "id": 1770203573986,
+      "nama": "test",
+      "sekolah": "test",
+      "kelas": "x",
+      "whatsapp": "0821212",
+      "sosmed": "@test",
+      "readiness": "5",
+      "aksi": "test",
+      "mentor": "Kak Ifan Desprantika",
+      "date": "2026-02-04T11:12:53.986Z"
+    },
+    {
+      "id": 1770206204254,
+      "nama": "test2",
+      "sekolah": "test2",
+      "kelas": "x",
+      "whatsapp": "1234451234",
+      "sosmed": "@test2",
+      "readiness": 3,
+      "aksi": "teeetetetetetawratggaw",
+      "mentor": "Kak Ifan Desprantika",
+      "date": "2026-02-04T11:56:44.254Z"
+    },
+    {
+      "id": 1770206757215,
+      "nama": "test3",
+      "sekolah": "test3",
+      "kelas": "x",
+      "whatsapp": "1234567",
+      "sosmed": "@test3",
+      "readiness": "5",
+      "aksi": "Aksi \"Mbois\" apa yang bakal kamu lakukan buat ngurangin sampah di Batu?",
+      "problem_solving": "satu masalah yang ribet yang pernah kamu selesaikan?",
+      "why_you": "dari sekian banyak pelajar di Batu, harus Kamu yang masuk Tim Unit 9?",
+      "mentor": "Kak Ifan Desprantika",
+      "date": "2026-02-04T12:05:57.215Z"
+    },
+    {
+      "id": 1770208946204,
+      "nama": "test4",
+      "sekolah": "test4",
+      "kelas": "XI",
+      "whatsapp": "123654789",
+      "sosmed": "@test4",
+      "readiness": "5",
+      "aksi": "lakukan buat ngurangin sampah di Batu?",
+      "problem_solving": "yang pernah kamu selesaikan?",
+      "why_you": "harus Kamu yang masuk Tim Unit 9?",
+      "mentor": "Kak Alan Hafiludin",
+      "date": "2026-02-04T12:42:26.204Z"
+    },
+    {
+      "id": 1770209871279,
+      "nama": "test5",
+      "sekolah": "test5",
+      "kelas": "XII",
+      "whatsapp": "0851123654",
+      "sosmed": "@test5",
+      "readiness": "5",
+      "aksi": " apa yang bakal kamu lakukan",
+      "problem_solving": "masalah yang ribet",
+      "why_you": "banyak pelajar di Batu",
+      "mentor": "Kak Alan Hafiludin",
+      "date": "2026-02-04T12:57:51.279Z"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - UNIT 9</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen" x-data="adminDashboard()" x-init="init()">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- SIDEBAR -->
+        <aside class="w-full md:w-64 bg-slate-900 text-white flex-shrink-0">
+            <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">U9</div>
+                <span class="font-bold text-lg tracking-tight">UNIT 9 ADMIN</span>
+            </div>
+            <nav class="p-4 space-y-2">
+                <button @click="activeTab = 'registrants'" :class="activeTab === 'registrants' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    Data Pendaftar
+                </button>
+                <button @click="activeTab = 'mentors'" :class="activeTab === 'mentors' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:bg-slate-800 hover:text-white'" class="w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    Kelola Mentor
+                </button>
+            </nav>
+            <div class="p-4 border-t border-slate-800 mt-auto">
+                <div class="flex items-center gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=random" class="w-10 h-10 rounded-full border-2 border-slate-700">
+                    <div><p class="text-sm font-bold">Admin Utama</p><p class="text-xs text-slate-400">Unit 9 Leader</p></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="flex-1 overflow-y-auto p-4 md:p-8">
+            <!-- MOBILE HEADER -->
+            <div class="md:hidden mb-6 flex justify-between items-center bg-white p-4 rounded-xl shadow-sm">
+                <span class="font-bold text-blue-900">UNIT 9 ADMIN</span>
+                <div class="flex gap-2">
+                    <button @click="activeTab = 'registrants'" :class="activeTab === 'registrants' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'" class="px-3 py-1 rounded-lg text-xs font-bold">Pendaftar</button>
+                    <button @click="activeTab = 'mentors'" :class="activeTab === 'mentors' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-500'" class="px-3 py-1 rounded-lg text-xs font-bold">Mentor</button>
+                </div>
+            </div>
+
+            <!-- TAB: REGISTRANTS -->
+            <div x-show="activeTab === 'registrants'" style="display: none;">
+                <div class="flex justify-between items-center mb-6">
+                    <div><h1 class="text-2xl font-bold text-slate-900">Data Pendaftar</h1><p class="text-slate-500 text-sm">Total: <span class="font-bold text-blue-600" x-text="registrants.length"></span> orang</p></div>
+                    <button @click="loadData()" class="bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-50 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg> Refresh
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden min-h-[200px]">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-600">
+                            <thead class="bg-slate-50 text-xs uppercase font-bold text-slate-500">
+                                <tr>
+                                    <th class="px-6 py-4">Nama</th>
+                                    <th class="px-6 py-4">WhatsApp</th>
+                                    <th class="px-6 py-4">Sekolah</th>
+                                    <th class="px-6 py-4">Mentor</th>
+                                    <th class="px-6 py-4 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr x-show="registrants.length === 0"><td colspan="5" class="px-6 py-8 text-center text-slate-400">Sedang memuat data atau belum ada pendaftar...</td></tr>
+                                <template x-for="p in registrants">
+                                    <tr class="hover:bg-slate-50 transition">
+                                        <td class="px-6 py-4 font-medium text-slate-900"><div x-text="p.nama"></div><div class="text-xs text-slate-400" x-text="p.sosmed"></div></td>
+                                        <td class="px-6 py-4 font-mono text-xs" x-text="p.whatsapp"></td>
+                                        <td class="px-6 py-4"><div x-text="p.sekolah"></div><div class="text-xs bg-slate-100 inline-block px-2 py-0.5 rounded text-slate-500 mt-1" x-text="p.kelas"></div></td>
+                                        <td class="px-6 py-4"><span class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold" x-text="p.mentor"></span></td>
+                                        <td class="px-6 py-4 text-center">
+                                            <!-- TOMBOL LIHAT DETAIL BARU -->
+                                            <button @click="viewDetail(p)" class="bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-100 transition">
+                                                Lihat Detail
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: MENTORS -->
+            <div x-show="activeTab === 'mentors'" style="display: none;">
+                <div class="flex justify-between items-center mb-6">
+                    <h1 class="text-2xl font-bold text-slate-900">Kelola Mentor</h1>
+                    <button @click="openAddModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-blue-700 shadow-lg shadow-blue-500/30 flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg> Tambah Mentor
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div x-show="mentors.length === 0" class="col-span-full text-center py-10 text-slate-400">Memuat data mentor...</div>
+                    <template x-for="(mentor, index) in mentors">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col relative group hover:shadow-md transition">
+                            <div class="flex justify-between items-start mb-4">
+                                <img :src="mentor.image" class="w-16 h-16 rounded-full border-2 border-slate-100">
+                                <div class="flex gap-2">
+                                    <button @click="editMentor(index)" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button>
+                                    <button @click="deleteMentor(mentor.id)" class="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+                                </div>
+                            </div>
+                            <h3 class="font-bold text-lg text-slate-800" x-text="mentor.name"></h3>
+                            <p class="text-blue-600 text-xs font-bold uppercase tracking-wide mb-2" x-text="mentor.role"></p>
+                            <p class="text-slate-500 text-sm leading-relaxed line-clamp-3" x-text="mentor.desc"></p>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL EDIT MENTOR -->
+    <div x-show="isMentorModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" style="display: none;">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-lg text-slate-800" x-text="editingMentorIndex >= 0 ? 'Edit Mentor' : 'Tambah Mentor'"></h3>
+                <button @click="isMentorModalOpen = false" class="text-slate-400 hover:text-slate-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Nama</label>
+                    <input type="text" x-model="currentMentor.name" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Role</label>
+                    <input type="text" x-model="currentMentor.role" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Foto (URL)</label>
+                    <input type="text" x-model="currentMentor.image" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-sm" placeholder="Kosongkan untuk avatar otomatis">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Deskripsi</label>
+                    <textarea x-model="currentMentor.desc" rows="3" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                </div>
+            </div>
+            <div class="p-6 border-t border-slate-100 flex justify-end gap-3 bg-slate-50">
+                <button @click="isMentorModalOpen = false" class="px-5 py-2 rounded-xl text-slate-600 font-bold hover:bg-slate-200 transition">Batal</button>
+                <button @click="saveMentor()" class="px-5 py-2 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL PENDAFTAR (BARU) -->
+    <div x-show="isDetailModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" style="display: none;">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <h3 class="font-bold text-lg text-slate-800">Detail Pendaftar</h3>
+                <button @click="isDetailModalOpen = false" class="text-slate-400 hover:text-slate-600"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div class="p-6 overflow-y-auto space-y-6">
+                <!-- Info Dasar -->
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div><span class="text-slate-500 block text-xs font-bold">NAMA</span><span class="font-bold text-slate-800" x-text="activeRegistrant?.nama"></span></div>
+                    <div><span class="text-slate-500 block text-xs font-bold">WHATSAPP</span><span class="font-bold text-slate-800 font-mono" x-text="activeRegistrant?.whatsapp"></span></div>
+                    <div><span class="text-slate-500 block text-xs font-bold">SEKOLAH</span><span class="font-medium text-slate-800" x-text="activeRegistrant?.sekolah"></span></div>
+                    <div><span class="text-slate-500 block text-xs font-bold">KELAS</span><span class="font-medium text-slate-800" x-text="activeRegistrant?.kelas"></span></div>
+                    <div><span class="text-slate-500 block text-xs font-bold">MENTOR</span><span class="text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded text-xs" x-text="activeRegistrant?.mentor"></span></div>
+                    <div><span class="text-slate-500 block text-xs font-bold">SOSMED</span><span class="font-medium text-slate-800" x-text="activeRegistrant?.sosmed"></span></div>
+                </div>
+                <hr class="border-slate-100">
+                
+                <!-- Pertanyaan -->
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">1. Aksi Mbois</label>
+                        <div class="bg-slate-50 p-4 rounded-xl text-slate-600 text-sm leading-relaxed border border-slate-100" x-text="activeRegistrant?.aksi"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">2. Masalah Ribet yang Pernah Diselesaikan</label>
+                        <div class="bg-slate-50 p-4 rounded-xl text-slate-600 text-sm leading-relaxed border border-slate-100" x-text="activeRegistrant?.problem_solving"></div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">3. Kenapa Harus Kamu?</label>
+                        <div class="bg-slate-50 p-4 rounded-xl text-slate-600 text-sm leading-relaxed border border-slate-100" x-text="activeRegistrant?.why_you"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-100 text-right">
+                <button @click="isDetailModalOpen = false" class="px-5 py-2 rounded-xl text-slate-600 font-bold hover:bg-slate-200 transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script>
+        function adminDashboard() {
+            return {
+                activeTab: 'registrants',
+                isMentorModalOpen: false,
+                isDetailModalOpen: false, // State untuk modal detail
+                editingMentorIndex: -1,
+                mentors: [],
+                registrants: [],
+                currentMentor: { name: '', role: '', desc: '', image: '' },
+                activeRegistrant: null, // Data pendaftar yang sedang dilihat
+
+                async init() { await this.loadData(); },
+
+                async loadData() {
+                    try {
+                        const [mentorRes, regRes] = await Promise.all([fetch('/api/mentors'), fetch('/api/registrants')]);
+                        this.mentors = await mentorRes.json();
+                        this.registrants = await regRes.json();
+                    } catch (e) { alert("Gagal mengambil data"); }
+                },
+
+                // --- Logic Detail Modal ---
+                viewDetail(registrant) {
+                    this.activeRegistrant = registrant;
+                    this.isDetailModalOpen = true;
+                },
+
+                // --- Logic Mentor ---
+                openAddModal() {
+                    this.editingMentorIndex = -1;
+                    this.currentMentor = { name: '', role: '', desc: '', image: '' };
+                    this.isMentorModalOpen = true;
+                },
+                editMentor(index) {
+                    this.editingMentorIndex = index;
+                    this.currentMentor = { ...this.mentors[index] };
+                    this.isMentorModalOpen = true;
+                },
+                async saveMentor() {
+                    if(!this.currentMentor.name) return alert("Nama wajib diisi");
+                    let payload = { ...this.currentMentor };
+                    if(!payload.image) payload.image = `https://ui-avatars.com/api/?name=${encodeURIComponent(payload.name)}&background=random`;
+                    
+                    try {
+                        if (this.editingMentorIndex >= 0) {
+                            await fetch(`/api/mentors/${this.mentors[this.editingMentorIndex].id}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+                        } else {
+                            await fetch('/api/mentors', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+                        }
+                        this.isMentorModalOpen = false;
+                        await this.loadData();
+                    } catch(e) { alert("Gagal menyimpan"); }
+                },
+                async deleteMentor(id) {
+                    if(confirm('Hapus mentor ini?')) { await fetch(`/api/mentors/${id}`, { method: 'DELETE' }); await this.loadData(); }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
